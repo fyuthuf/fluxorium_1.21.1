@@ -1,0 +1,42 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0-only"
+
+[[mixins]]
+config="fluxorium.mixins.json"
+
+[[mods]]
+modId="fluxorium"
+version="${version}"
+displayName="Fluxorium"
+logoFile="icon.png"
+description='''
+(Un)Official fork of Fluxorium for Forge
+'''
+credits="Ven, embeddedt, NanoLive, CaffeineMC"
+authors="fyuthuf"
+
+[[mods]]
+modId = "rubidium"
+version = "0.7.1"
+displayName = "Rubidium (Fluxorium)"
+description = '''
+Stub, to allow mods detecting Rubidium to function as expected.
+'''
+
+[[mods]]
+modId = "embeddium"
+version = "1.0.5"
+displayName = "Fluxorium (Fluxorium)"
+description = '''
+Stub, to allow mods detecting Fluxorium to function as expected.
+'''
+
+# Enforce new enough Oculus
+[[dependencies.fluxorium]]
+modId = "oculus"
+type = "optional"
+mandatory = false
+versionRange = "(1.6.15,)"
+ordering = "BEFORE"
+side = "CLIENT"

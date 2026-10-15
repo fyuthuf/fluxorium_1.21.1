@@ -1,0 +1,45 @@
+package org.fluxorium.impl.model.light;
+
+import net.minecraftforge.common.ForgeConfig;
+import org.fluxorium.impl.model.light.data.LightDataAccess;
+import org.fluxorium.impl.model.light.flat.FlatLightPipeline;
+import org.fluxorium.impl.model.light.smooth.SmoothLightPipeline;
+import org.fluxorium.impl.render.chunk.light.ForgeLightPipeline;
+
+import java.util.EnumMap;
+
+public class LightPipelineProvider {
+    private final EnumMap<LightMode, LightPipeline> lighters = new EnumMap<>(LightMode.class);
+    private final LightDataAccess lightData;
+
+    public LightPipelineProvider(LightDataAccess cache) {
+        this.lightData = cache;
+        if (ForgeConfig.CLIENT.experimentalForgeLightPipelineEnabled.get()) {
+            this.lighters.put(LightMode.SMOOTH, ForgeLightPipeline.smooth(cache));
+            this.lighters.put(LightMode.FLAT, ForgeLightPipeline.flat(cache));
+        } else {
+            this.lighters.put(LightMode.SMOOTH, new SmoothLightPipeline(cache));
+            this.lighters.put(LightMode.FLAT, new FlatLightPipeline(cache));
+        }
+    }
+
+    public LightPipeline getLighter(LightMode type) {
+        LightPipeline pipeline = this.lighters.get(type);
+
+        if (pipeline == null) {
+            throw new NullPointerException("No lighter exists for mode: " + type.name());
+        }
+
+        return pipeline;
+    }
+
+    public LightDataAccess getLightData() {
+        return this.lightData;
+    }
+
+    public void reset() {
+        for (LightPipeline pipeline : this.lighters.values()) {
+            pipeline.reset();
+        }
+    }
+}
